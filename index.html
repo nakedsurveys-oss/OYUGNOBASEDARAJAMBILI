@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OYUGNO | Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom CSS for Home Page -->
+  <style>
+    /* Hero banner */
+    .hero {
+      background: linear-gradient(135deg, #34D399, #10B981);
+      color: white;
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated floating money */
+    .money {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: url('assets/images/money.png') no-repeat center/contain;
+      animation: floatMoney 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatMoney {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-200px) rotate(180deg); }
+      100% { transform: translateY(0) rotate(360deg); }
+    }
+
+    /* Cards container */
+    .home-cards {
+      margin-top: -50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      z-index: 10;
+      position: relative;
+    }
+
+    .home-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .home-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      border-top: 4px solid #FACC15; /* classic yellow hover */
+    }
+
+    /* Navbar adjustments */
+    nav ul {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    @media (max-width: 640px) {
+      .home-card { padding: 1.5rem; }
+      .hero h1 { font-size: 2.5rem; }
+      .hero p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+ <nav class="fixed top-0 left-0 w-full bg-white shadow z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Brand -->
+    <div class="text-2xl font-bold text-green-700">
+      OYUGNO
+    </div>
+
+    <!-- Hamburger Button -->
+    <button
+      id="menuBtn"
+      class="md:hidden text-green-700 focus:outline-none"
+      aria-label="Toggle menu"
+    >
+      <!-- 3 lines icon -->
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"
+        viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+    <!-- Links -->
+    <ul
+      id="navLinks"
+      class="hidden md:flex md:space-x-8 text-green-700 font-semibold
+             absolute md:static top-full left-0 w-full md:w-auto
+             bg-white md:bg-transparent shadow md:shadow-none
+             md:p-0 p-6"
+    >
+      <li><a href="index.html" class="block py-2 hover:text-yellow-400">Home</a></li>
+      <li><a href="contributions.html" class="block py-2 hover:text-yellow-400">Contributions</a></li>
+      <li><a href="loans.html" class="block py-2 hover:text-yellow-400">Loans</a></li>
+      <li><a href="fines.html" class="block py-2 hover:text-yellow-400">Fines</a></li>
+      <li><a href="rules.html" class="block py-2 hover:text-yellow-400">Rules</a></li>
+      <li><a href="admin.html" class="block py-2 hover:text-yellow-400">Admin</a></li>
+    </ul>
+
+  </div>
+</nav>
+
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <h1 class="text-5xl md:text-6xl font-extrabold mb-4">OYUGNO</h1>
+    <p class="text-xl md:text-2xl mb-6 max-w-xl">"E yoo mar pesa, Wuod Luo ok wuoth gi luoro"</p>
+    <button id="requestLoanBtn" class="px-6 py-3 bg-yellow-400 text-green-900 font-bold rounded-lg shadow hover:bg-green-700 hover:text-white transition">
+      Request Loan
+    </button>
+
+    <!-- Floating money animation -->
+    <div class="money" style="top:10%; left:15%; animation-delay:0s;"></div>
+    <div class="money" style="top:20%; left:70%; animation-delay:2s;"></div>
+    <div class="money" style="top:60%; left:40%; animation-delay:4s;"></div>
+  </section>
+
+  <!-- CARDS SECTION -->
+  <main class="max-w-7xl mx-auto px-6 mt-16" id="homeCards">
+    <div class="home-cards">
+      <div class="home-card" onclick="window.location='contributions.html'">
+        <h3 class="text-xl font-bold mb-2">Contributions</h3>
+        <p>View current merry-go-round contributions and member progress.</p>
+      </div>
+      <div class="home-card" onclick="window.location='loans.html'">
+        <h3 class="text-xl font-bold mb-2">Loans & Savings</h3>
+        <p>Track savings and check loan eligibility for each member.</p>
+      </div>
+      <div class="home-card" onclick="window.location='fines.html'">
+        <h3 class="text-xl font-bold mb-2">Fines</h3>
+        <p>Review fines for missed meetings, late payments, and violations.</p>
+      </div>
+      <div class="home-card" onclick="window.location='rules.html'">
+        <h3 class="text-xl font-bold mb-2">Rules</h3>
+        <p>Read the group rules, penalties, and member responsibilities.</p>
+      </div>
+      <div class="home-card" onclick="window.location='admin.html'">
+        <h3 class="text-xl font-bold mb-2">Admin</h3>
+        <p>Full system access to update contributions, savings, and manage members.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-12 py-6 bg-green-700 text-white text-center">
+    &copy; 2026 OYUGNO Self Dev Group. All rights reserved.
+  </footer>
+
+  <!-- REQUEST LOAN SCRIPT -->
+  <script>
+    const requestLoanBtn = document.getElementById("requestLoanBtn");
+
+    requestLoanBtn.addEventListener("click", () => {
+      const data = JSON.parse(localStorage.getItem("oyugnoData"));
+      if (!data || !data.members) {
+        alert("No members data available. Contact admin.");
+        return;
+      }
+
+      const memberNum = parseInt(prompt("Enter your member number:"));
+      if (!memberNum) return alert("Invalid member number.");
+
+      const member = data.members.find(m => m.id === memberNum);
+      if (!member) return alert("Member not found.");
+
+      const maxLoan = Math.floor(member.savings * 0.33);
+      if (maxLoan <= 0) {
+        alert("You are not eligible for a loan at this time.");
+        return;
+      }
+
+      const amount = parseInt(prompt(`Your maximum loan is Ksh ${maxLoan}. Enter requested amount:`));
+      if (isNaN(amount) || amount <= 0) return alert("Invalid amount.");
+
+      if (amount > maxLoan) {
+        alert("You are not eligible for this amount. Request within limit.");
+        return;
+      }
+
+      alert(`Your loan request of Ksh ${amount} is recorded. Admin will approve it.`);
+    });
+  </script>
+
+</body>
+</html>

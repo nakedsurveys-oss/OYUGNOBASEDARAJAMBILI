@@ -1,0 +1,43 @@
+body {
+  font-family: ui-sans-serif, system-ui;
+}
+
+.navbar {
+  background: white;
+  box-shadow: 0 8px 25px rgba(0,0,0,.05);
+}
+
+.nav-link {
+  transition: all .3s ease;
+}
+
+.nav-link:hover {
+  color: #facc15;
+}
+
+.card {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  transition: transform .3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #e5e7eb;
+}
+
+.progress {
+  height: 100%;
+  background: #16a34a;
+  border-radius: 999px;
+}
+
+.badge-green { color:#16a34a }
+.badge-yellow { color:#facc15 }
+.badge-red { color:#dc2626 }

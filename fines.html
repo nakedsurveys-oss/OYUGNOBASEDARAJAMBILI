@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OYUGNO | Fines</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background:#f3f4f6; min-height:100vh; }
+    nav ul { justify-content:center; }
+    .container { max-width:1100px; margin:0 auto; padding:96px 1rem 120px; }
+    .admin-panel { background:white; padding:1.25rem; border-radius:0.75rem; box-shadow:0 10px 30px rgba(0,0,0,.06); margin-bottom:1.25rem; }
+    .cards { display:grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap:1rem; }
+    .card { background:white; padding:1rem; border-radius:.75rem; box-shadow:0 8px 24px rgba(0,0,0,.06); }
+    .card h4 { color:#16a34a; font-weight:700; margin-bottom:.5rem; }
+    footer.fixed { position:fixed; bottom:0; left:0; right:0; }
+    .tiny-btn { font-size:.85rem; padding:.35rem .5rem; border-radius:.35rem; }
+  </style>
+</head>
+<body>
+
+  <nav class="fixed top-0 left-0 w-full bg-white shadow z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Brand -->
+    <div class="text-2xl font-bold text-green-700">
+      OYUGNO
+    </div>
+
+    <!-- Hamburger Button -->
+    <button
+      id="menuBtn"
+      class="md:hidden text-green-700 focus:outline-none"
+      aria-label="Toggle menu"
+    >
+      <!-- 3 lines icon -->
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"
+        viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+    <!-- Links -->
+    <ul
+      id="navLinks"
+      class="hidden md:flex md:space-x-8 text-green-700 font-semibold
+             absolute md:static top-full left-0 w-full md:w-auto
+             bg-white md:bg-transparent shadow md:shadow-none
+             md:p-0 p-6"
+    >
+      <li><a href="index.html" class="block py-2 hover:text-yellow-400">Home</a></li>
+      <li><a href="contributions.html" class="block py-2 hover:text-yellow-400">Contributions</a></li>
+      <li><a href="loans.html" class="block py-2 hover:text-yellow-400">Loans</a></li>
+      <li><a href="fines.html" class="block py-2 hover:text-yellow-400">Fines</a></li>
+      <li><a href="rules.html" class="block py-2 hover:text-yellow-400">Rules</a></li>
+      <li><a href="admin.html" class="block py-2 hover:text-yellow-400">Admin</a></li>
+    </ul>
+
+  </div>
+</nav>
+
+  <div class="container">
+
+    <!-- ADMIN PANEL -->
+    <section class="admin-panel">
+      <h2 class="text-xl font-bold text-green-700 mb-3">Admin — Add Fine</h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <div>
+          <label class="block text-sm font-medium mb-1">Member</label>
+          <select id="memberSelectTop" class="w-full border rounded p-2"></select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-1">Reason</label>
+          <input id="topReason" type="text" class="w-full border rounded p-2" placeholder="e.g. Missed meeting" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-1">Amount (Ksh)</label>
+          <input id="topAmount" type="number" class="w-full border rounded p-2" placeholder="100" />
+        </div>
+
+        <div class="flex items-end">
+          <button id="topAddBtn" class="w-full bg-red-600 hover:bg-yellow-400 text-white rounded py-2 font-semibold">
+            Add Fine (admin)
+          </button>
+        </div>
+      </div>
+      <p class="text-sm text-gray-500 mt-2">Only admin can add fines.</p>
+    </section>
+
+    <!-- CARDS -->
+    <section id="cardsWrap" class="cards" aria-live="polite">
+      <!-- JS will render 20 cards here -->
+    </section>
+  </div>
+
+  <footer class="fixed bg-green-700 text-white text-center py-4 w-full">
+    &copy; 2026 OYUGNO Self Dev Group
+  </footer>
+
+  <!-- external JS -->
+  <script src="assets/js/fines.js"></script>
+</body>
+</html>
